@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #4e342e;
+    overflow: hidden; /* Prevents scrollbars if you drag a note to the edge */
+    position: relative;
+}
+
+.todo-container {
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* This keeps your input section floating at the top */
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(78, 52, 46, 0.9); /* Semi-transparent brown */
+    backdrop-filter: blur(5px);
+    margin-bottom: 20px;
+}
+
+.header-section {
+    background: #f1f8e9; /* Keeps the input area clean and readable */
+    padding: 20px 40px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    margin-bottom: 40px;
+    position: sticky; /* Keeps the input at the top while you scroll */
+    top: 20px;
+    z-index: 100;
+}
+
+h1 {
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+}
+
+input {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid #2e7d32;
+    border-radius: 6px;
+    outline: none;
+}
+
+button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #1b5e20;
+}
+
+ul {
+    list-style: none;
+    margin-top: 20px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 15px;
+}
+
+/* Make the notes look like real paper */
+li {
+    position: absolute; /* This is the magic key */
+    width: 180px;
+    min-height: 180px;
+    padding: 30px 15px 15px;
+    box-shadow: 5px 10px 15px rgba(0,0,0,0.3);
+    cursor: grab;
+    list-style: none;
+    transition: transform 0.1s ease; /* Smooth hover effect */
+}
+
+li:active {
+    cursor: grabbing;
+    z-index: 1000; /* Brings the note you are moving to the very front */
+}
+
+li:nth-child(odd) { 
+    transform: rotate(-2deg); 
+}
+
+li:nth-child(even) { 
+    transform: rotate(3deg); 
+}
+
+li:nth-child(3n) { 
+    transform: rotate(1deg); 
+}
+
+/* Pin */
+li::before {
+    content: "";
+    width: 14px;
+    height: 14px;
+    background: radial-gradient(circle at 30% 30%, #ff5f6d, #b91d1d);
+    border-radius: 50%;
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+}
+
+li.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+    background: #c8e6c9;
+}
+
+li span {
+    margin-top: 10px;
+    word-wrap: break-word;
+}
+
+li.dragging {
+    opacity: 0.5;
+    transform: scale(1.05);
+    cursor: move;
+}
+
+#colorPicker {
+    border: none;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    background: none;
+}
+
+.task-buttons {
+    text-align: right;
+}
+
+.task-buttons button {
+    background: #2e7d32;
+    color: white;
+    border: none;
+    padding: 4px 7px;
+    border-radius: 4px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.task-buttons button:last-child {
+    background: #8d6e63; /* brown delete */
+}
+
+/* Adjust the taskList to handle the grid properly */
+#taskList {
+    position: static; /* Remove the grid properties */
+    display: block;   /* Switch from grid to block */
+    width: 100%;
+    height: 100%;
+}
+
+/* Adjust the container width to fit the notes */
+/*.todo-container {
+    background: #f1f8e9;
+    padding: 30px;
+    border-radius: 12px;
+    width: 400px; /* Slightly wider */
+/*  min-height: 500px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}*/
